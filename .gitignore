@@ -1,0 +1,14 @@
+# Model weights
+*.pth
+*.pt
+
+# Python
+__pycache__/
+*.pyc
+
+# Datasets (keep data/README.md and the prepare scripts)
+data/*/
+
+# Experiment outputs and logs
+outputs/
+wandb/

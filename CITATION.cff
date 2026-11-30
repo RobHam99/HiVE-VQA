@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite our paper."
+title: "HiVE-VQA: Hierarchical Interaction via Volumetric Embedding for Video Quality Assessment"
+authors:
+  - family-names: Hamilton
+    given-names: Robbie
+  - family-names: Zhang
+    given-names: Fan
+  - family-names: Bull
+    given-names: David
+repository-code: "https://github.com/RobHam99/HiVE-VQA"
+url: "https://arxiv.org/abs/2611.17146"
+preferred-citation:
+  type: article
+  title: "HiVE-VQA: Hierarchical Interaction via Volumetric Embedding for Video Quality Assessment"
+  authors:
+    - family-names: Hamilton
+      given-names: Robbie
+    - family-names: Zhang
+      given-names: Fan
+    - family-names: Bull
+      given-names: David
+  year: 2026
+  url: "https://arxiv.org/abs/2611.17146"
+  identifiers:
+    - type: other
+      value: "arXiv:2611.17146"
+      description: "arXiv preprint (cs.CV)"

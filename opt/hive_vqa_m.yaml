@@ -1,0 +1,58 @@
+# Paper config for HiVE-VQA-m
+seed: 42
+
+data:
+  train_metadata: data/LSVQ/metadata_train.csv
+  val_metadata: 
+  img_size: 224
+  num_frames: 16
+  sampling_mode: fragments
+  f_t: 2
+  fsize_h: 32
+  fsize_w: 32
+  spatial_sampling_mode: 
+  subset: 
+  augmentation_probability: 0.5
+  fragments_random: true
+  yuv: false                # true: videos are raw .yuv files (metadata CSV needs width/height columns)
+  yuv_format:               # only used when yuv: true
+    pixel_format: yuv420p   # yuv420p, yuv422p or yuv444p
+    bit_depth: 8            # 8 or 10
+    resolution: HD          # colour matrix: UHD (BT.2020), HD (BT.709) or SD (BT.601)
+    full_range: false       # false for limited range, which most video uses
+
+training:
+  distributed: true     # true: launch with torchrun (multi-GPU), false: launch with python (single GPU)
+  epochs: 20
+  batch_size: 32
+  num_workers: 0
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  plcc_weight: 1.0
+  rank_weight: 1.0
+  l2_weight: 0.0      
+  rank_margin: 1.0
+  normalize_rank: true
+  patience: 10
+  stopping_tolerance: 1.0e-3
+
+logging:
+  project_name: hive-vqa
+  run_name: hive_vqa_m
+  base_dir: outputs/models/
+  wandb_mode: offline        # online, offline or disabled
+
+model:
+  type: hive_vqa_b
+  encoder_path: checkpoints/vjepa2_1_vitb_dist_vitG_384.pt
+  resume: 
+  custom_out_layers: [2, 5, 8, 11]
+
+inference:
+  checkpoint: checkpoints/hive_vqa_m.pth
+  results_dir: outputs/results/hive_vqa_m
+  test_sets:            # <name>: <metadata csv>; results are saved as <name>_metrics.{txt,csv,png}
+    konvid_1k: data/konvid_1k/metadata.csv
+    live_vqc: data/live_vqc/metadata.csv
+    lsvq_1080p: data/LSVQ/metadata_1080p.csv
+    lsvq_test: data/LSVQ/metadata_test.csv

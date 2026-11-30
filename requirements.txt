@@ -1,0 +1,24 @@
+# Tested with Python 3.10 and the versions given as lower bounds below.
+# Install PyTorch for your CUDA version first (https://pytorch.org/get-started/locally/),
+# then: pip install -r requirements.txt
+
+# Deep learning
+torch>=2.9
+torchvision>=0.24
+timm>=1.0
+einops>=0.8
+
+# Video and data
+decord>=0.6
+numpy>=2.2
+pandas>=2.3
+scipy>=1.15
+pillow>=12.0
+openpyxl            # only for data/prepare_youtube_ugc.py
+
+# Evaluation, logging and plotting
+scikit-learn>=1.7
+matplotlib>=3.10
+tqdm>=4.67
+pyyaml>=6.0
+wandb               # only for train.py / finetune.py (can run with wandb_mode: disabled)
