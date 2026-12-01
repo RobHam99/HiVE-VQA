@@ -12,8 +12,8 @@ checkpoints/
 | File | Description | Source |
 |---|---|---|
 | `vjepa2_1_vitb_dist_vitG_384.pt` | Pretrained V-JEPA 2.1 ViT-B encoder (distilled from ViT-G, 384px) | [facebookresearch/vjepa2](https://github.com/facebookresearch/vjepa2) |
-| `hive_vqa.pth` | HiVE-VQA trained on LSVQ (paper model) | TODO: release link |
-| `hive_vqa_m.pth` | HiVE-VQA-m trained on LSVQ | TODO: release link |
+| `hive_vqa.pth` | HiVE-VQA trained on LSVQ (paper model) | [Release v1.0.0](https://github.com/RobHam99/HiVE-VQA/releases/download/v1.0.0/hive_vqa.pth) |
+| `hive_vqa_m.pth` | HiVE-VQA-m trained on LSVQ | [Release v1.0.0](https://github.com/RobHam99/HiVE-VQA/releases/download/v1.0.0/hive_vqa_m.pth) |
 
 To check that `hive_vqa.pth` downloaded correctly:
 

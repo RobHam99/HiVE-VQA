@@ -1,0 +1,52 @@
+# Paper fine-tuning config for HiVE-VQA on YouTube-UGC
+seed: 42
+
+data:
+  metadata: data/youtube-ugc/metadata.csv  # whole dataset; split at random into train / val / test
+  img_size: 384
+  num_frames: 32
+  sampling_mode: fragments
+  f_t: 2
+  fsize_h: 32
+  fsize_w: 32
+  augmentation_probability: 0.0
+  fragments_random: true
+  yuv: false                # true: videos are raw .yuv files (metadata CSV needs width/height columns)
+  yuv_format:               # only used when yuv: true
+    pixel_format: yuv420p   # yuv420p, yuv422p or yuv444p
+    bit_depth: 8            # 8 or 10
+    resolution: HD          # colour matrix: UHD (BT.2020), HD (BT.709) or SD (BT.601)
+    full_range: false       # false for limited range, which most video uses
+
+training:
+  distributed: true         # true: launch with torchrun (multi-GPU), false: launch with python (single GPU)
+  num_splits: 10            # number of random train / val / test splits
+  train_ratio: 0.7
+  val_ratio: 0.1            # the rest is the test set
+  epochs: 15
+  batch_size: 32
+  num_workers: 0
+  trainable: [head]         # parts of the model to fine-tune, e.g. [head] or [encoder, head]
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  scheduler: cosine         # 'cosine' (per-iteration decay) or 'plateau' (ReduceLROnPlateau on val SROCC)
+  warmup_ratio: 0.005       # fraction of steps with linear LR warmup
+  eta_min_ratio: 0.01       # final LR = eta_min_ratio * lr
+  ema_decay: 0.9
+  find_unused_parameters: false  # only used when distributed: true
+  plcc_weight: 1.0
+  rank_weight: 0.1
+  l2_weight: 0.0
+  rank_margin: 0.5
+  normalize_rank: true
+
+logging:
+  project_name: hive-vqa
+  run_name: finetune_youtube_ugc
+  save_dir: outputs/finetune/youtube_ugc  # cross_split_summary.txt is written here
+  wandb_mode: offline       # online, offline or disabled
+
+model:
+  type: hive_vqa_b
+  path: checkpoints/hive_vqa.pth  # HiVE-VQA checkpoint to fine-tune from
+  custom_out_layers: [2, 5, 8, 11]

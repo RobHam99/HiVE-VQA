@@ -46,8 +46,8 @@ Download the weights into `checkpoints/` (see [`checkpoints/README.md`](checkpoi
 
 | Model | Config | Download |
 |---|---|---|
-| HiVE-VQA | `opt/hive_vqa.yaml` | <!-- TODO: release link --> *coming soon* |
-| HiVE-VQA-m | `opt/hive_vqa_m.yaml` | <!-- TODO: release link --> *coming soon* |
+| HiVE-VQA | `opt/hive_vqa.yaml` | [hive_vqa.pth](https://github.com/RobHam99/HiVE-VQA/releases/download/v1.0.0/hive_vqa.pth) |
+| HiVE-VQA-m | `opt/hive_vqa_m.yaml` | [hive_vqa_m.pth](https://github.com/RobHam99/HiVE-VQA/releases/download/v1.0.0/hive_vqa_m.pth) |
 | V-JEPA 2.1 ViT-B encoder (needed for training only) | | [facebookresearch/vjepa2](https://github.com/facebookresearch/vjepa2) |
 
 ## Quick start
@@ -87,8 +87,6 @@ Scores are **relative**: the model is trained with correlation-based losses, so 
 
 ## Results
 
-<!-- TODO: fill in from the paper -->
-
 | Model | LSVQ-test (SROCC / PLCC) | LSVQ-1080p (SROCC / PLCC) | KoNViD-1k (SROCC / PLCC) | LIVE-VQC (SROCC / PLCC) |
 |---|---|---|---|---|
 | HiVE-VQA | 0.906 / 0.906 | 0.835 / 0.867 | 0.902 / 0.903 | 0.864 / 0.882 |
@@ -119,10 +117,10 @@ A `training_settings.txt` with the full config is also saved. Logging uses [Weig
 
 `finetune.py` fine-tunes a trained HiVE-VQA checkpoint on a smaller dataset. The dataset is split at random into train / validation / test sets `num_splits` times; for each split the model is fine-tuned from the same checkpoint, and the test metrics from the epoch with the best validation SROCC are kept. The mean, median and standard deviation over splits are reported.
 
-<!-- TODO: add fine-tuning configs to opt/ -->
+The configs used for the paper are in `opt/finetune/` (`konvid_1k.yaml`, `live_vqc.yaml`, `youtube_ugc.yaml`):
 
 ```bash
-python finetune.py --config opt/<finetune_config>.yaml
+torchrun --nproc_per_node=4 finetune.py --config opt/finetune/konvid_1k.yaml
 ```
 
 Key config fields:

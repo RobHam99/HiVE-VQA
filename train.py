@@ -68,14 +68,14 @@ def train(model, device, dataloader, optimizer, criterion, epoch_idx, rank, ema=
 
 
 @torch.no_grad()
-def validate(model, device, dataloader, criterion, rank):
+def validate(model, device, dataloader, criterion, rank, desc="Validation"):
     model.eval()
 
     y_pred, y_true = [], []
     val_loss = torch.tensor(0.0, device=device)
     sample_count = torch.tensor(0.0, device=device)
 
-    for videos, mos, _ in dataloader:
+    for videos, mos, _ in tqdm(dataloader, desc=desc, disable=rank != 0):
         videos = videos.to(device, non_blocking=True)
         mos = mos.to(device, non_blocking=True)
 
@@ -146,7 +146,8 @@ def main(cfg):
         )
 
     train_set = UGCVQADataset(
-        metadata_path=cfg.data.train_metadata, 
+        metadata_path=cfg.data.train_metadata,
+        subset=cfg.data.get('subset'),
         yuv=cfg.data.get('yuv', False),
         yuv_format=cfg.data.get('yuv_format'),
         img_size=cfg.data.img_size, 
@@ -169,7 +170,8 @@ def main(cfg):
     )
     if cfg.data.val_metadata is not None:
         val_set = UGCVQADataset(
-            cfg.data.val_metadata, 
+            cfg.data.val_metadata,
+            subset=cfg.data.get('subset'),
             yuv=cfg.data.get('yuv', False),
             yuv_format=cfg.data.get('yuv_format'),
             img_size=cfg.data.img_size, 
@@ -259,7 +261,7 @@ def main(cfg):
         ema_eval_model.load_state_dict(state_dict_list[0])  
         
         if cfg.data.val_metadata is not None:
-            ema_val_metrics = validate(ema_eval_model, device, val_loader, criterion, rank=rank)
+            ema_val_metrics = validate(ema_eval_model, device, val_loader, criterion, rank=rank, desc="EMA validation")
             srocc_tensor = torch.tensor(val_metrics['srocc'] if rank == 0 else 0.0, device=device)
             if is_distributed():
                 dist.broadcast(srocc_tensor, src=0)
